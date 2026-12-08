@@ -1,22 +1,14 @@
-import logo from "../assets/shopping-bag.png";
 import { Navbar } from "../component/Navbar";
-import { Link } from "react-router";
 import Product from "../component/Product";
+import Cart from "../component/Cart";
 export default function Home() {
-
-
   return (
     <div className="container">
-      <Navbar />
+      <Navbar search={true} textSize="Small" />
       <div className="banner-main"></div>
-        <Product />
+      <Product />
 
-      <Link to="./Checkout">
-        <div className="cart-main">
-          <img src={logo} alt="cart-logo" />
-          <p>🛒</p>
-        </div>
-      </Link>
+      <Cart />
     </div>
   );
 }

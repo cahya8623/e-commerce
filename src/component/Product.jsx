@@ -1,33 +1,32 @@
+import Cards from "./Cards";
 import "./Product.css";
 import { useEffect, useState } from "react";
 export default function Product() {
   const [data, setData] = useState([]);
   const [startIndex, setStartIndex] = useState(0);
-  const [endIndex, setEndIndex] = useState(10);
+  const [endIndex, setEndIndex] = useState(8);
   const [pageNumber, setPageNumber] = useState(1);
   const [category, setCategory] = useState("All");
 
-  console.log("start = " + startIndex)
-  console.log("end = "+ endIndex)
-  console.log("page = " + pageNumber)
+
 
   function categoryBtn(e) {
     setCategory(e.target.textContent);
     setPageNumber(1);
     setStartIndex(0);
-    setEndIndex(10)
+    setEndIndex(8)
   }
 
   function Prev() {
     if (pageNumber <= 1) return;
-    setStartIndex(startIndex - 2);
-    setEndIndex(endIndex - 2);
+    setStartIndex(startIndex - 5);
+    setEndIndex(endIndex - 5);
     setPageNumber(pageNumber - 1);
   }
   function Next() {
     if (pageNumber > data.length || endIndex >= data.length) return;
-    setStartIndex(startIndex + 2);
-    setEndIndex(endIndex + 2);
+    setStartIndex(startIndex + 5);
+    setEndIndex(endIndex + 5);
     setPageNumber(pageNumber + 1);
   }
 
@@ -46,7 +45,6 @@ export default function Product() {
         }
 
         const data = await response.json();
-        console.log(data);
         setData(data.products);
       } catch (error) {
         console.error(error);
@@ -74,20 +72,8 @@ export default function Product() {
           groceries
         </button>
       </div>
-      <div className="cards">
-        {data.slice(startIndex, endIndex).map((data) => (
-          <div className="card">
-            <img src={data.images[0]} alt="product image" />
-            <div className="text-product">
-              <p className="title">{data.title}</p>
-              <p className="price">${data.price}</p>
-              {Array.from({ length: data.reviews[0].rating }, (_, index) => (
-                <span key={index}>⭐</span>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+
+      <Cards data={data} start={startIndex} end={endIndex}/>
 
       <div className="buttons">
         <button id="prev" onClick={Prev}>
