@@ -1,34 +1,15 @@
 import Cards from "./Cards";
 import "./Product.css";
-import { useEffect, useState } from "react";
+import { useEffect ,useState } from "react";
 export default function Product() {
   const [data, setData] = useState([]);
-  const [startIndex, setStartIndex] = useState(0);
-  const [endIndex, setEndIndex] = useState(8);
-  const [pageNumber, setPageNumber] = useState(1);
   const [category, setCategory] = useState("All");
-
 
 
   function categoryBtn(e) {
     setCategory(e.target.textContent);
-    setPageNumber(1);
-    setStartIndex(0);
-    setEndIndex(8)
   }
 
-  function Prev() {
-    if (pageNumber <= 1) return;
-    setStartIndex(startIndex - 5);
-    setEndIndex(endIndex - 5);
-    setPageNumber(pageNumber - 1);
-  }
-  function Next() {
-    if (pageNumber > data.length || endIndex >= data.length) return;
-    setStartIndex(startIndex + 5);
-    setEndIndex(endIndex + 5);
-    setPageNumber(pageNumber + 1);
-  }
 
   useEffect(() => {
     const fetchData = async () => {
@@ -73,17 +54,8 @@ export default function Product() {
         </button>
       </div>
 
-      <Cards data={data} start={startIndex} end={endIndex}/>
+      <Cards data={data}  />
 
-      <div className="buttons">
-        <button id="prev" onClick={Prev}>
-          Prev
-        </button>
-        <p>{pageNumber}</p>
-        <button id="next" onClick={Next}>
-          Next
-        </button>
-      </div>
     </div>
   );
 }

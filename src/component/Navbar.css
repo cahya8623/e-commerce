@@ -19,22 +19,66 @@
 }
 
 .text-sm{
-    font-size: 1rem;
+    font-size: 1em;
 }
-    .navbar-con{
-        display: flex;
-        justify-content: space-evenly;
-        position: absolute;
-        display: flex;
-        top: 5%;
-        background-color: rgb(255, 255, 255);
-        border-radius: 0px 0px 50px 50px;
-        width: 100%;
-        align-items: center;
-        height: 50px;
-        font-family: "Fredoka", sans-serif;
-        font-size: 1rem;
-    }   
+.navbar-con{
+    display: flex;
+    justify-content: space-evenly;
+    position: absolute;
+    display: flex;
+    top: 2%;
+    background-color: rgb(255, 255, 255);
+    border-radius: 0px 0px 50px 50px;
+    width: 100%;
+    align-items: center;
+    height: 50px;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 1rem;
+}   
+
+.Product-tab:hover{
+    cursor: pointer;
+}
+
+
+.dropdown-product{
+    /* display: none; */
+    font-family: "Bebas Neue", sans-serif;
+    color: white;  
+    border-radius: 5%;
+    padding: 10px;
+    position: absolute;
+    background-color: rgb(31, 31, 31);
+    width: 110px;
+    height: max-content;
+}
+
+ul { 
+    display: flex; 
+    flex-direction: column;
+    list-style-type: none;
+    justify-content: space-evenly;
+    gap: 10px;
+}
+li{
+    display: flex;
+    align-items: center;
+    gap: 8px;           
+    padding: 2px;
+    border-radius: 4px;
+}
+
+li:hover {
+    background-color: rgb(73, 73, 73);
+}
+
+li:active{
+    background-color: rgb(138, 138, 138);
+}
+
+.display {
+    display: block;
+}
 
 .home-path img{
     width: 50px;
@@ -48,7 +92,7 @@ img{
     width: 100px;
 }
 
-input{
+.search-input{
     padding: .5em;
     border-radius: 20px;
     margin-right: 20px;

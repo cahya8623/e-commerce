@@ -67,9 +67,9 @@ export default function ProductDetail() {
                 </button>
 
                 <input
-                  id="counterInput"
+                  id=""
                   type="text"
-                  className="counter-input"
+                  className="input-menu"
                   value={jumlah}
                 />
 
@@ -95,14 +95,12 @@ export default function ProductDetail() {
                 </button>
               </div>
             </div>
-          <button className="add-to-cart">Masukkan Keranjang</button>
-            
+            <button className="add-to-cart">Masukkan Keranjang</button>
           </div>
-
         </div>
       </div>
 
-      <Cart/>
+      <Cart />
     </div>
   );
 }

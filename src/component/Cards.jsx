@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router";
 
-export default function Cards({ data, start, end }) {
+export default function Cards({ data, }) {
   const navigate = useNavigate();
 
   function HandleProduct(product) {
@@ -9,7 +9,7 @@ export default function Cards({ data, start, end }) {
 
   return (
     <div className="cards">
-      {data.slice(start, end).map((data) => (
+      {data.map((data) => (
         <div key={data.id} className="card" onClick={() => HandleProduct(data)}>
           <img src={data.images[0]} alt="product image" />
           <div className="text-product">

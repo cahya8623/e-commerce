@@ -1,30 +1,88 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import logo from "../assets/bag.png";
 import "./Navbar.css";
 import { Link } from "react-router";
+import {
+  BedDouble,
+  Broccoli,
+  ChevronDown,
+  MirrorRound,
+  SprayCan,
+} from "lucide-react";
 export function Navbar({ search, textSize = "Large" }) {
   const textSizes = textSize === "Large" ? "text-xl" : "text-sm";
   const [isOpen, UseIsOpen] = useState(false);
+  const [Dropdown, UseDropdown] = useState(false);
+  const dropdownRef = useRef(null);
+
+  console.log(Dropdown);
+
+  useEffect(() => {
+    if (!Dropdown) return;
+
+    function handleClickOutside(event) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        UseDropdown(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [Dropdown]);
+
   function toggleSidebar() {
     UseIsOpen(!isOpen);
     console.log(isOpen);
   }
   return (
-    <div className="Navbar">
+    <div ref={dropdownRef} className="Navbar">
       <div className={`navbar-con ${textSizes} ${isOpen ? "active" : ""}`}>
         <Link to="\" className="home-path">
           <img className={textSizes} src={logo} alt="" />
         </Link>
         <Link to="\" className="home-path">
-        
           <h3>HOME</h3>
         </Link>
-        <h3>PRODUCT</h3>
-        <h3>ABOUT</h3>
+        <h3
+          className="Product-tab"
+          onClick={() => UseDropdown((prev) => !prev)}
+        >
+          PRODUCT
+          <ChevronDown size={15} />
+          {Dropdown && (
+            <div className="dropdown-product">
+              <ul>
+                <li>
+                  <MirrorRound size={20} />
+                  Beauty
+                </li>
+                <li>
+                  <SprayCan size={20} />
+                  Fragrances
+                </li>
+                <li>
+                  <BedDouble size={20} />
+                  Furniture
+                </li>
+                <li>
+                  <Broccoli size={20} />
+                  Groceries
+                </li>
+              </ul>
+            </div>
+          )}
+        </h3>
 
         {search ? (
           <div className="search-bar">
-            <input placeholder="🔎" type="text" size={30} />
+            <input
+              placeholder="🔎"
+              type="text"
+              className="search-input"
+              size={30}
+            />
             <button className="Nav-Button">Search</button>
           </div>
         ) : null}
