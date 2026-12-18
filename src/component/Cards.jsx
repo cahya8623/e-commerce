@@ -6,11 +6,14 @@ export default function Cards({ data, }) {
   function HandleProduct(product) {
     navigate(`/Productdetail/${product.id}`, { state: { product } });
   }
-
   return (
     <div className="cards">
       {data.map((data) => (
-        <div key={data.id} className="card" onClick={() => HandleProduct(data)}>
+        <div
+          key={crypto.randomUUID()}
+          className="card"
+          onClick={() => HandleProduct(data)}
+        >
           <img src={data.images[0]} alt="product image" />
           <div className="text-product">
             <p className="title">{data.title}</p>

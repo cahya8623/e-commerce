@@ -31,7 +31,8 @@ export default function ProductDetail() {
 
         <div className="detail-card">
           <h2>{product.title}</h2>
-          <p>${product.price}</p>
+          <p>Price : ${product.price}</p>
+          <p>Category: {product.category}</p>
           <p>Rating: {product.reviews[0]?.rating ?? 0} ★</p>
           <p>{product.description}</p>
           {/* Button Counter */}

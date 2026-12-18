@@ -18,9 +18,9 @@ export default function Home() {
       <div className="footer">
         <div className="footer-1">
           <div className="footer-icon">
-            <MapPinned size={30} />
-            <PhoneCall size={30} />
-            <Mail size={30} />
+            <MapPinned size={25} />
+            <PhoneCall size={25} />
+            <Mail size={25} />
           </div>
           <div className="footer-text">
             <span>

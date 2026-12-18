@@ -3,11 +3,15 @@ import logo from "../assets/bag.png";
 import "./Navbar.css";
 import { Link } from "react-router";
 import {
-  BedDouble,
   Broccoli,
   ChevronDown,
+  Handbag,
+  Jacket,
+  Lamp,
   MirrorRound,
-  SprayCan,
+  RugbyBall,
+  Smartphone,
+  SteeringWheel,
 } from "lucide-react";
 export function Navbar({ search, textSize = "Large" }) {
   const textSizes = textSize === "Large" ? "text-xl" : "text-sm";
@@ -55,16 +59,32 @@ export function Navbar({ search, textSize = "Large" }) {
             <div className="dropdown-product">
               <ul>
                 <li>
+                  <Handbag size={20} />
+                  Women's Fashion
+                </li>
+                <li>
+                  <Jacket size={20} />
+                  Men's fashion
+                </li>
+                <li>
                   <MirrorRound size={20} />
-                  Beauty
+                  Beauty & Personal Care
                 </li>
                 <li>
-                  <SprayCan size={20} />
-                  Fragrances
+                  <Lamp size={20} />
+                  Home & Living
                 </li>
                 <li>
-                  <BedDouble size={20} />
-                  Furniture
+                  <Smartphone size={20} />
+                  Electronics & Gadgets
+                </li>
+                <li>
+                  <SteeringWheel size={20} />
+                  Automotive
+                </li>
+                <li>
+                  <RugbyBall size={20} />
+                  Sport
                 </li>
                 <li>
                   <Broccoli size={20} />

@@ -42,14 +42,13 @@
 
 
 .dropdown-product{
-    /* display: none; */
     font-family: "Bebas Neue", sans-serif;
     color: white;  
     border-radius: 5%;
     padding: 10px;
     position: absolute;
     background-color: rgb(31, 31, 31);
-    width: 110px;
+    width: max-content;
     height: max-content;
 }
 
