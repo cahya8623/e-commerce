@@ -4,14 +4,31 @@ import Cart from "../component/Cart";
 import { Mail, MapPinned, PhoneCall } from "lucide-react";
 
 import {  FaFacebookF, FaGithub, FaInstagram, FaTwitter } from "react-icons/fa6";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router";
 
 export default function Home() {
+
+  const location = useLocation();
+  const [category, setCategory] = useState(
+    () => location.state?.scrollToCategory ?? null
+  );
+  
+  useEffect(() => {
+    if (!category) return;
+    document.getElementById("category")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }, [category]);
+  
+
   
   return (
     <div className="container">
-      <Navbar search={true} textSize="Small" />
+      <Navbar search={true} handleCategories={setCategory} useCategory={category}textSize="Small" />
       <div className="banner-main"></div>
-      <Product />
+      <Product hadleCategory={category} UseCategory={setCategory}/>
 
       <Cart />
 

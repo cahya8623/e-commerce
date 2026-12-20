@@ -1,8 +1,7 @@
 import { useNavigate } from "react-router";
 
-export default function Cards({ data, }) {
+export default function Cards({ data }) {
   const navigate = useNavigate();
-
   function HandleProduct(product) {
     navigate(`/Productdetail/${product.id}`, { state: { product } });
   }

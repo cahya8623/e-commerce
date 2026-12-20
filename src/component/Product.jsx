@@ -1,31 +1,88 @@
 import Cards from "./Cards";
 import "./Product.css";
-import { useEffect, useRef, useState } from "react";
-export default function Product() {
+import { useEffect, useMemo, useRef, useState } from "react";
+export default function Product({UseCategory,hadleCategory}) {
   const [data, setData] = useState([]);
-  const [category, setCategory] = useState("All");
+  // const [category, setCategory] = useState(null);
+  
   const [page, setPage] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
-  const [totalProducts, setTotalProducts] = useState(0);
   const lastScrollTopRef = useRef(0);
   const lastHeightRef = useRef(0);
   const LIMIT = 10;
 
-  console.log("data = ", data);
+  const MENU = {
+    "Women's Fashion": [
+      "womens-dresses",
+      "womens-shoes",
+      "womens-bags",
+      "womens-watches",
+      "womens-jewellery",
+    ],
+    "Men's Fashion": [
+      "mens-shirts",
+      "mens-shoes",
+      "mens-watches",
+      "sunglasses",
+    ],
+    "Beauty & Personal Care": ["beauty", "skin-care", "fragrances"],
+    "Home & Living": ["furniture", "home-decoration", "kitchen-accessories"],
+    "Electronics & Gadgets": [
+      "smartphones",
+      "laptops",
+      "tablets",
+      "mobile-accessories",
+    ],
+    Automotive: ["vehicle", "motorcycle"],
+    Groceries: ["groceries"],
+    Sports: ["sports-accessories"],
+  };
 
-  function categoryBtn(e) {
-    setCategory(e.target.textContent);
-    setData([]);
+  function categoryBtn(name) {
+    UseCategory(name);
     setPage(1);
+  
   }
 
+  useEffect(() => {
+    if (isLoading) return;
+
+    const fetchData = async () => {
+      try {
+        setIsLoading(true);
+
+        let response = await fetch(`https://dummyjson.com/products?limit=0`);
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+        const res = await response.json();
+        setData(res.products);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  const filteredProducts = useMemo(() => {
+    if (!hadleCategory) return data;
+    const subCategories = MENU[hadleCategory ] ?? [];
+    return data.filter((p) => subCategories.includes(p.category));
+  }, [data, hadleCategory]);
+
+  const visibleProducts = filteredProducts.slice(0, page * LIMIT);
+  const hasMore = visibleProducts.length < filteredProducts.length;
   useEffect(() => {
     const handleScroll = () => {
       const currentTop = document.documentElement.scrollTop;
       const isDown = currentTop > lastScrollTopRef.current;
       lastScrollTopRef.current = Math.max(0, currentTop);
 
-      if (!isDown || isLoading) return;
+      if (!isDown || isLoading || !hasMore) return;
 
       const { scrollHeight } = document.documentElement;
       const nearBottom =
@@ -39,67 +96,27 @@ export default function Product() {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [isLoading]);
+  }, [isLoading, hasMore]);
 
-  useEffect(() => {
-    if (isLoading) return;
-    const skip = (page - 1) * LIMIT;
-    const fetchData = async () => {
-      try {
-        setIsLoading(true);
-
-        const url =
-          category === "All"
-            ? `https://dummyjson.com/products/?limit=${LIMIT}&skip=${skip}`
-            : `https://dummyjson.com/products/category/${category}/?limit=${LIMIT}&skip=${skip}`;
-
-        console.log("URL ", url);
-        let response = await fetch(url);
-
-        if (!response.ok) {
-          throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-        const data = await response.json();
-        setData((prevItems) => [...prevItems, ...data.products]);
-        setTotalProducts(data.total);
-        console.log(data);
-      } catch (error) {
-        console.error(error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchData();
-  }, [page, category]);
-
+  
   return (
-    <div className="card-container">
-      <div className="category-list">
-        <button className="catergory-btn" onClick={categoryBtn}>
+    <div className="card-container" id="category">
+      <div className="category-list" >
+        <button  className="catergory-btn" onClick={() => categoryBtn(null)}>
           All
         </button>
-        <button className="catergory-btn" onClick={categoryBtn}>
-          Beauty
-        </button>
-        <button className="catergory-btn" onClick={categoryBtn}>
-          fragrances
-        </button>
-        <button className="catergory-btn" onClick={categoryBtn}>
-          furniture
-        </button>
-        <button className="catergory-btn" onClick={categoryBtn}>
-          groceries
-        </button>
-        <button className="catergory-btn" onClick={categoryBtn}>
-          motorcycle
-        </button>
-        <button className="catergory-btn" onClick={categoryBtn}>
-          laptops
-        </button>
+        {Object.keys(MENU).map((name) => (
+          <button
+            key={name}
+            className="catergory-btn"
+            onClick={() => categoryBtn(name)}
+          >
+            {name}
+          </button>
+        ))}
       </div>
 
-      <Cards data={data} totalProduct={totalProducts} />
+      <Cards data={visibleProducts} />
       {isLoading && <div className="loader"></div>}
     </div>
   );

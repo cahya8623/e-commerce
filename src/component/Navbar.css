@@ -59,7 +59,13 @@ ul {
     justify-content: space-evenly;
     gap: 10px;
 }
+a {
+    color: white;
+    text-decoration: none;
+  }
+ 
 li{
+        
     display: flex;
     align-items: center;
     gap: 8px;           

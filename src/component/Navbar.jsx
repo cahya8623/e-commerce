@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { Link,useNavigate,useSearchParams } from "react-router";
 import logo from "../assets/bag.png";
 import "./Navbar.css";
-import { Link } from "react-router";
 import {
   Broccoli,
   ChevronDown,
@@ -13,13 +13,22 @@ import {
   Smartphone,
   SteeringWheel,
 } from "lucide-react";
-export function Navbar({ search, textSize = "Large" }) {
+export function Navbar({ search, textSize = "Large",handleCategories,useCategory }) {
   const textSizes = textSize === "Large" ? "text-xl" : "text-sm";
   const [isOpen, UseIsOpen] = useState(false);
   const [Dropdown, UseDropdown] = useState(false);
+  const [searchParams] = useSearchParams();
   const dropdownRef = useRef(null);
+  const category = searchParams.get("category");
+  const navigate = useNavigate()
 
-  console.log(Dropdown);
+  useEffect(() => {
+    if (category) {
+      document
+        .getElementById("category")
+        ?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [useCategory]);
 
   useEffect(() => {
     if (!Dropdown) return;
@@ -40,6 +49,23 @@ export function Navbar({ search, textSize = "Large" }) {
     UseIsOpen(!isOpen);
     console.log(isOpen);
   }
+
+  const handleScrollToCards = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    UseDropdown(false);
+    handleCategories?.(e.currentTarget.textContent.trim())
+    
+
+  
+    const target = document.getElementById("category");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      
+      navigate("/", { state: { scrollToCategory: e.currentTarget.textContent.trim() } });
+    }
+  };
   return (
     <div ref={dropdownRef} className="Navbar">
       <div className={`navbar-con ${textSizes} ${isOpen ? "active" : ""}`}>
@@ -58,37 +84,61 @@ export function Navbar({ search, textSize = "Large" }) {
           {Dropdown && (
             <div className="dropdown-product">
               <ul>
-                <li>
+                <li onClick={handleScrollToCards}>
                   <Handbag size={20} />
+                
                   Women's Fashion
+                  
                 </li>
-                <li>
+                <li onClick={handleScrollToCards}>
                   <Jacket size={20} />
-                  Men's fashion
+                  
+
+                  Men's Fashion
+                  
                 </li>
-                <li>
+                <li onClick={handleScrollToCards}>
                   <MirrorRound size={20} />
+                  
+                  
                   Beauty & Personal Care
+                  
                 </li>
-                <li>
+                <li onClick={handleScrollToCards}>
+
                   <Lamp size={20} />
+                  
+                  
                   Home & Living
+                  
                 </li>
-                <li>
+                <li onClick={handleScrollToCards}>
                   <Smartphone size={20} />
+                  
+                  
                   Electronics & Gadgets
+                  
                 </li>
-                <li>
+                <li onClick={handleScrollToCards}>
                   <SteeringWheel size={20} />
+                  
+                  
                   Automotive
+                  
                 </li>
-                <li>
+                <li onClick={handleScrollToCards}>
                   <RugbyBall size={20} />
-                  Sport
+                  
+                  
+                  Sports
+                  
                 </li>
-                <li>
+                <li onClick={handleScrollToCards}>
                   <Broccoli size={20} />
+                  
+                  
                   Groceries
+                  
                 </li>
               </ul>
             </div>
